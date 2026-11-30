@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-FT3 - Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-FT3 / DMC-TS3 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FT3__V12.bin` (v1.20, 23232000 bytes)
-- **MD5 (@0x040)**: `d42e650726ce4ddf3be0d8b2dc7d06bb` (verified)
-- **SHA-256 roundtrip**: `ce6ec28750550ecfce79dcead7744d2c6353ab0c10787a5d744d0af3faf2b65f`
-- **SDRAM VMA**: `0x7b700000`
-- **Ghidra 12.2 C**: **16 774 functions** (99.85% clean, 684 352 lines, 16.32 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (17)
+- **Camera**: Panasonic Lumix DMC-FT3 / DMC-TS3
+- **SoC / CPU**: Venus Engine FHD (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FT3__V12.bin` (v1.20, `23232000` bytes / `0x1627e00`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `d42e650726ce4ddf3be0d8b2dc7d06bb` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `ce6ec28750550ecfce79dcead7744d2c6353ab0c10787a5d744d0af3faf2b65f`
+- **SDRAM Load Address (VMA)**: `0x7b700000`
+- **Ghidra 12.2 C Decompilation**: **16 774 functions** (**99.85% clean**, 684 352 lines, 16.32 MB) in `decompiled/ft3_program_all.c`
+
+---
+
+## 2. Partition Table (17 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -28,7 +36,9 @@
 | `15` | `frame_pack` | `0x15d3e00` | `0x50000` (320 KB) | `0x02ae0000` |
 | `16` | `avchd_info` | `0x1623e00` | `0x4000` (16 KB) | `0x02b40000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FT3 v1.20 ===
